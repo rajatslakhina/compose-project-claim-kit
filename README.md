@@ -32,8 +32,12 @@ Every rule comes from a measurement. `Scripts/oracle/project.py` (101 cases) and
 `docker compose ... config --format json` in a clean environment (only `HOME`, `PATH` and `DOCKER_HOST`), one fresh
 directory tree per case, and recorded the exit code, the project name, which files were read (each candidate file
 defines a differently named service) and which `.env` values arrived. Only the container-name case touched the
-daemon (`create --scale web=2`, then `down`). `Scripts/oracle/FACTS.md` is the fact sheet; `ParityTests` checks the
-kit's rules against every recorded case.
+daemon (`create --scale web=2`, then `down`). `Scripts/oracle/FACTS.md` is the fact sheet. `ParityTests` asserts the
+normalise/refuse rules against all 45 single-source name cases, the source order against all 10 name pairs and 6 file
+pairs, and each of the 17 facts against the 31 records that settle it (`.env` under `-f`, `--project-directory` and
+parent search, `--env-file`, `COMPOSE_FILE`, two `name:` fields, same folder names, container names...). The other
+records (stdin, `name:` built from `.env` variables, the nearest parent, an override file next to a parent) are kept
+but not asserted.
 
 Some of what the measurements showed:
 

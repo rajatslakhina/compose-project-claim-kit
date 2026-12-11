@@ -20,11 +20,11 @@
 <rect x="20" y="206" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="225" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="225" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">parity&#160;with&#160;Compose&#160;2.32.4</text>
-<text x="520" y="225" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">107&#160;measured&#160;cases&#160;(names,&#160;orders,&#160;files,&#160;.env,&#160;COMPOSE_FILE)</text>
+<text x="520" y="225" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">107&#160;cases&#160;recorded;&#160;45&#160;names,&#160;16&#160;orders,&#160;31&#160;fact&#160;records&#160;asserted</text>
 <rect x="20" y="240" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="259" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
-<text x="60" y="259" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">blind&#160;set&#160;5&#160;(held&#160;back,&#160;release&#160;tree)</text>
-<text x="520" y="259" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">3&#160;of&#160;30&#160;correct&#160;flagged,&#160;7&#160;of&#160;10&#160;caught,&#160;0&#160;of&#160;10&#160;(and&#160;1&#160;crash,&#160;fixed)</text>
+<text x="60" y="259" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">blind&#160;set&#160;5&#160;(release&#160;candidate,&#160;before&#160;its&#160;fixes)</text>
+<text x="520" y="259" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">3&#160;of&#160;30&#160;flagged,&#160;7&#160;of&#160;10&#160;caught,&#160;0&#160;of&#160;10,&#160;1&#160;crash</text>
 <rect x="20" y="274" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="293" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="293" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">cross-kit&#160;(17&#160;sibling&#160;kits)</text>

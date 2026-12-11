@@ -83,8 +83,8 @@ if __name__ == "__main__":
         ("swift test --no-parallel", "21 tests in 9 suites, 0 failures"),
         ("llvm-cov report (library)", "100.00% lines (1847), 100.00% functions (495), all 21 files with code"),
         ("swiftlint lint --strict", "0 violations (SwiftLint 0.63.2)"),
-        ("parity with Compose 2.32.4", "107 measured cases (names, orders, files, .env, COMPOSE_FILE)"),
-        ("blind set 5 (held back, release tree)", "3 of 30 correct flagged, 7 of 10 caught, 0 of 10 (and 1 crash, fixed)"),
+        ("parity with Compose 2.32.4", "107 cases recorded; 45 names, 16 orders, 31 fact records asserted"),
+        ("blind set 5 (release candidate, before its fixes)", "3 of 30 flagged, 7 of 10 caught, 0 of 10, 1 crash"),
         ("cross-kit (17 sibling kits)", "0 of 1523 sibling answers flagged by this kit"),
         ("Linux (swift:6.0 container)", "0 diagnostics, 21 tests pass, demo byte-identical"),
     ])

@@ -9,6 +9,13 @@ struct ParityTests {
         let rc: Int?
         let name: String?
         let services: [String]?
+        /// `${X}` and `${Y}` per service: which `.env` arrived.
+        let values: [String: [String: String?]]?
+        let containers: [String]?
+
+        func value(_ key: String) -> String? {
+            values?.values.first?[key] ?? nil
+        }
     }
 
     static func load(_ name: String) throws -> [Case] {
@@ -66,9 +73,56 @@ struct ParityTests {
             files += 1
         }
         #expect(files == 6)
+        #expect(try Self.facts(cases + Self.load("extra")) == 31)
         #expect(cases.first { $0.case == "alone:stack.yaml" }?.rc == 14)
         #expect(cases.first { $0.case == "cf:colon" }?.services == ["alpha", "beta"])
         #expect(cases.first { $0.case == "cf:comma" }?.rc == 14)
+    }
+
+    /// Every fact's truth against the cases that settle it; returns how many cases were asserted.
+    static func facts(_ cases: [Case]) -> Int {
+        var asserted = 0
+        func with(_ name: String, _ check: (Case) -> Bool) {
+            guard let item = cases.first(where: { $0.case == name }) else {
+                Issue.record("missing case \(name)")
+                return
+            }
+            #expect(check(item), "\(name)")
+            asserted += 1
+        }
+        func truth(_ fact: ProjectFact) -> Bool { fact.truth }
+        with("field:two-files") { $0.name == "secondzq1211" && truth(.lastNameFieldWins) }
+        with("dir:same-basename-a") { $0.name == "webzq1211" && truth(.sameFolderNameShares) }
+        with("dir:same-basename-b") { $0.name == "webzq1211" }
+        for both in cases where both.case.hasPrefix("both:") || both.case == "all-four" {
+            with(both.case) { $0.rc == 0 && $0.services?.count == 1 && !truth(.defaultFilesMerged)
+                && !truth(.defaultFilesError) && truth(.defaultFilesWarn) }
+        }
+        with("all-four") { $0.services == ["compose_yaml"] }
+        with("parent:one-up") { $0.name == "rootzq1211" && truth(.parentSearch) }
+        with("parent:three-up") { $0.name == "rootzq1211" }
+        with("f:sub-from-parent") { $0.value("X") == "filedir" && truth(.dotenvFromProjectDirectory)
+            && $0.name == "subzq1211" && !truth(.nameFromWorkingDirectory) }
+        with("f:sub-no-env-there") { $0.value("X") == "unset" }
+        with("parent:env") { $0.value("X") == "cwd" }
+        with("parent:env-root-only") { $0.value("X") == "project" }
+        with("pd:with-f") { $0.value("X") == "projectdir" && $0.name == "pdzq1211" && truth(.projectDirectoryFlagMoves) }
+        with("envfile:replaces") { $0.value("X") == "custom" && $0.value("Y") == "unset"
+            && truth(.envFileReplacesDotenv) }
+        with("envfile:twice") { $0.value("Y") == "more" && truth(.envFileRepeatable) }
+        with("envfile:missing") { $0.rc == 15 }
+        with("envfile:relative-to-cwd") { $0.value("X") == "cwdrelative" && truth(.envFileRelativeToWorkingDirectory) }
+        with("envfile:name") { $0.name == "zq1211n" }
+        with("cf:dotenv") { $0.services == ["alpha", "beta"] && truth(.composeFileInDotenv) }
+        with("cf:semicolon") { $0.rc == 14 }
+        with("cf:separator-semicolon") { $0.services == ["alpha", "beta"] }
+        with("cf:against-f") { $0.services == ["plain"] && ProjectSource.fileFlag.beats(.composeFileVariable) == true }
+        with("dotenv:zq1211app") { $0.name == "zq1211app" && truth(.dotenvSetsProjectName) }
+        with("field:variable") { $0.name == "shop-dev" && truth(.nameFieldSubstitution) }
+        with("p:9zq1211") { $0.name == "9zq1211" && truth(.leadingDigitAllowed) }
+        with("containers:names") { $0.containers == ["nameszq1211-web-1", "nameszq1211-web-2"]
+            && truth(.hyphenatedContainerNames) }
+        return asserted
     }
 
     @Test func sourceOrder() {
