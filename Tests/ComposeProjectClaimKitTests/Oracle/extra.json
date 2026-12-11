@@ -1,0 +1,134 @@
+[
+ {
+  "case": "parent:env-root-only",
+  "tree": {
+   "rootzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "rootzq1211/.env": "X=project\n",
+   "rootzq1211/sub": null
+  },
+  "cwd": "rootzq1211/sub",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "rootzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "project",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "parent:dotenv-name",
+  "tree": {
+   "rootzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "rootzq1211/sub/.env": "COMPOSE_PROJECT_NAME=fromcwdzq1211\n"
+  },
+  "cwd": "rootzq1211/sub",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "fromcwdzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "envfile:name",
+  "tree": {
+   "zq1211n/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211n/.env": "COMPOSE_PROJECT_NAME=dotenvzq1211\n",
+   "zq1211n/other.env": "X=1\n"
+  },
+  "cwd": "zq1211n",
+  "args": [
+   "--env-file",
+   "other.env"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211n",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "1",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "envfile:name-inside",
+  "tree": {
+   "zq1211n/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211n/other.env": "COMPOSE_PROJECT_NAME=otherzq1211\n"
+  },
+  "cwd": "zq1211n",
+  "args": [
+   "--env-file",
+   "other.env"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "otherzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "field:uppercase-variable",
+  "tree": {
+   "zq1211u/compose.yaml": "name: \"${S}\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211u/.env": "S=My.Shop\n"
+  },
+  "cwd": "zq1211u",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "myshop",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "containers:names",
+  "project": "nameszq1211",
+  "create_rc": 0,
+  "containers": [
+   "nameszq1211-web-1",
+   "nameszq1211-web-2"
+  ],
+  "networks": [
+   "nameszq1211_default"
+  ],
+  "down_rc": 0,
+  "left": []
+ }
+]

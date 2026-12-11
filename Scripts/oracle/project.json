@@ -1,0 +1,2194 @@
+[
+ {
+  "case": "dir:zq1211app",
+  "tree": {
+   "zq1211app/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211app",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211app",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:Zq1211App",
+  "tree": {
+   "Zq1211App/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "Zq1211App",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211app",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:zq1211.my app",
+  "tree": {
+   "zq1211.my app/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211.my app",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211myapp",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:zq1211_x-y",
+  "tree": {
+   "zq1211_x-y/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211_x-y",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211_x-y",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:_zq1211lead",
+  "tree": {
+   "_zq1211lead/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "_zq1211lead",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211lead",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:zq1211!!!",
+  "tree": {
+   "zq1211!!!/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211!!!",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:zq1211-Äö",
+  "tree": {
+   "zq1211-Äö/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211-Äö",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211-",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:9zq1211",
+  "tree": {
+   "9zq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "9zq1211",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "9zq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:-zq1211",
+  "tree": {
+   "-zq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "-zq1211",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "p:zq1211app",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [
+   "-p",
+   "zq1211app"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211app",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "shell:zq1211app",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "zq1211app"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211app",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dotenv:zq1211app",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "COMPOSE_PROJECT_NAME=zq1211app\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211app",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "field:zq1211app",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"zq1211app\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211app",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "p:Zq1211App",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [
+   "-p",
+   "Zq1211App"
+  ],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"Zq1211App\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "shell:Zq1211App",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "Zq1211App"
+  },
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"Zq1211App\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "dotenv:Zq1211App",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "COMPOSE_PROJECT_NAME=Zq1211App\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"Zq1211App\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "field:Zq1211App",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"Zq1211App\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211app",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "p:zq1211.my app",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [
+   "-p",
+   "zq1211.my app"
+  ],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"zq1211.my app\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "shell:zq1211.my app",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "zq1211.my app"
+  },
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"zq1211.my app\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "dotenv:zq1211.my app",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "COMPOSE_PROJECT_NAME=zq1211.my app\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"zq1211.my app\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "field:zq1211.my app",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"zq1211.my app\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211myapp",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "p:zq1211_x-y",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [
+   "-p",
+   "zq1211_x-y"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211_x-y",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "shell:zq1211_x-y",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "zq1211_x-y"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211_x-y",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dotenv:zq1211_x-y",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "COMPOSE_PROJECT_NAME=zq1211_x-y\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211_x-y",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "field:zq1211_x-y",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"zq1211_x-y\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211_x-y",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "p:_zq1211lead",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [
+   "-p",
+   "_zq1211lead"
+  ],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"_zq1211lead\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "shell:_zq1211lead",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "_zq1211lead"
+  },
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"_zq1211lead\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "dotenv:_zq1211lead",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "COMPOSE_PROJECT_NAME=_zq1211lead\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"_zq1211lead\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "field:_zq1211lead",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"_zq1211lead\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211lead",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "p:zq1211!!!",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [
+   "-p",
+   "zq1211!!!"
+  ],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"zq1211!!!\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "shell:zq1211!!!",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "zq1211!!!"
+  },
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"zq1211!!!\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "dotenv:zq1211!!!",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "COMPOSE_PROJECT_NAME=zq1211!!!\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"zq1211!!!\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "field:zq1211!!!",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"zq1211!!!\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "p:zq1211-Äö",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [
+   "-p",
+   "zq1211-Äö"
+  ],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"zq1211-Äö\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "shell:zq1211-Äö",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "zq1211-Äö"
+  },
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"zq1211-Äö\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "dotenv:zq1211-Äö",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "COMPOSE_PROJECT_NAME=zq1211-Äö\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"zq1211-Äö\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "field:zq1211-Äö",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"zq1211-\\u00c4\\u00f6\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211-",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "p:9zq1211",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [
+   "-p",
+   "9zq1211"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "9zq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "shell:9zq1211",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "9zq1211"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "9zq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dotenv:9zq1211",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "COMPOSE_PROJECT_NAME=9zq1211\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "9zq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "field:9zq1211",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"9zq1211\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "9zq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "p:-zq1211",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [
+   "-p",
+   "-zq1211"
+  ],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"-zq1211\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "shell:-zq1211",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "-zq1211"
+  },
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"-zq1211\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "dotenv:-zq1211",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "COMPOSE_PROJECT_NAME=-zq1211\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "invalid project name \"-zq1211\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number"
+  ]
+ },
+ {
+  "case": "field:-zq1211",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"-zq1211\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "shell:empty",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": ""
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211base",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dotenv:empty",
+  "tree": {
+   "zq1211base/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "COMPOSE_PROJECT_NAME=\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211base",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "field:empty",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211base",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "field:variable",
+  "tree": {
+   "zq1211base/compose.yaml": "name: \"${STACK}-dev\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211base/.env": "STACK=shop\n"
+  },
+  "cwd": "zq1211base",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "shop-dev",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:p+shell",
+  "tree": {
+   "dirzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [
+   "-p",
+   "pzq1211"
+  ],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "shellzq1211"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "pzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:p+dotenv",
+  "tree": {
+   "dirzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "dirzq1211/.env": "COMPOSE_PROJECT_NAME=dotenvzq1211\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [
+   "-p",
+   "pzq1211"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "pzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:p+field",
+  "tree": {
+   "dirzq1211/compose.yaml": "name: \"fieldzq1211\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [
+   "-p",
+   "pzq1211"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "pzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:p+dir",
+  "tree": {
+   "dirzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [
+   "-p",
+   "pzq1211"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "pzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:shell+dotenv",
+  "tree": {
+   "dirzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "dirzq1211/.env": "COMPOSE_PROJECT_NAME=dotenvzq1211\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "shellzq1211"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "shellzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:shell+field",
+  "tree": {
+   "dirzq1211/compose.yaml": "name: \"fieldzq1211\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "shellzq1211"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "shellzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:shell+dir",
+  "tree": {
+   "dirzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "shellzq1211"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "shellzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:dotenv+field",
+  "tree": {
+   "dirzq1211/compose.yaml": "name: \"fieldzq1211\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "dirzq1211/.env": "COMPOSE_PROJECT_NAME=dotenvzq1211\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "dotenvzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:dotenv+dir",
+  "tree": {
+   "dirzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "dirzq1211/.env": "COMPOSE_PROJECT_NAME=dotenvzq1211\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "dotenvzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:field+dir",
+  "tree": {
+   "dirzq1211/compose.yaml": "name: \"fieldzq1211\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "fieldzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pair:all",
+  "tree": {
+   "dirzq1211/compose.yaml": "name: \"fieldzq1211\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "dirzq1211/.env": "COMPOSE_PROJECT_NAME=dotenvzq1211\n"
+  },
+  "cwd": "dirzq1211",
+  "args": [
+   "-p",
+   "pzq1211"
+  ],
+  "env": {
+   "COMPOSE_PROJECT_NAME": "shellzq1211"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "pzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "field:two-files",
+  "tree": {
+   "zq1211two/a.yaml": "name: \"firstzq1211\"\nservices:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211two/b.yaml": "name: secondzq1211\n"
+  },
+  "cwd": "zq1211two",
+  "args": [
+   "-f",
+   "a.yaml",
+   "-f",
+   "b.yaml"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "secondzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "field:second-only",
+  "tree": {
+   "zq1211two/a.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211two/b.yaml": "name: secondzq1211\n"
+  },
+  "cwd": "zq1211two",
+  "args": [
+   "-f",
+   "a.yaml",
+   "-f",
+   "b.yaml"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "secondzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:two-files",
+  "tree": {
+   "zq1211one/a.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211other/b.yaml": "services:\n  web:\n    image: alpine:3.21\n"
+  },
+  "cwd": "zq1211one",
+  "args": [
+   "-f",
+   "a.yaml",
+   "-f",
+   "../zq1211other/b.yaml"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211one",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:same-basename-a",
+  "tree": {
+   "azq1211/webzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "azq1211/webzq1211",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "webzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "dir:same-basename-b",
+  "tree": {
+   "bzq1211/webzq1211/compose.yaml": "services:\n  api:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "bzq1211/webzq1211",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "webzq1211",
+  "services": [
+   "api"
+  ],
+  "values": {
+   "api": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "alone:compose.yaml",
+  "tree": {
+   "zq1211d/compose.yaml": "services:\n  compose_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211d",
+  "services": [
+   "compose_yaml"
+  ],
+  "values": {
+   "compose_yaml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "alone:compose.yml",
+  "tree": {
+   "zq1211d/compose.yml": "services:\n  compose_yml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211d",
+  "services": [
+   "compose_yml"
+  ],
+  "values": {
+   "compose_yml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "alone:docker-compose.yaml",
+  "tree": {
+   "zq1211d/docker-compose.yaml": "services:\n  docker_compose_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211d",
+  "services": [
+   "docker_compose_yaml"
+  ],
+  "values": {
+   "docker_compose_yaml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "alone:docker-compose.yml",
+  "tree": {
+   "zq1211d/docker-compose.yml": "services:\n  docker_compose_yml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "zq1211d",
+  "services": [
+   "docker_compose_yml"
+  ],
+  "values": {
+   "docker_compose_yml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "alone:stack.yaml",
+  "tree": {
+   "zq1211d/stack.yaml": "services:\n  stack_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 14,
+  "stderr": [
+   "no configuration file provided: not found"
+  ]
+ },
+ {
+  "case": "both:compose.yaml+compose.yml",
+  "tree": {
+   "zq1211d/compose.yaml": "services:\n  compose_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211d/compose.yml": "services:\n  compose_yml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [
+   "time=\"2026-12-11T15:00:29+05:30\" level=warning msg=\"Found multiple config files with supported names: /private/tmp/llmrun-2026-12-11/oracle/work/case-070/zq1211d/compose.yaml, /private/tmp/llmrun-2026-12-11/oracle/work/case-070/zq1211d/compose.yml\"",
+   "time=\"2026-12-11T15:00:29+05:30\" level=warning msg=\"Using /private/tmp/llmrun-2026-12-11/oracle/work/case-070/zq1211d/compose.yaml\""
+  ],
+  "name": "zq1211d",
+  "services": [
+   "compose_yaml"
+  ],
+  "values": {
+   "compose_yaml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "both:compose.yaml+docker-compose.yaml",
+  "tree": {
+   "zq1211d/compose.yaml": "services:\n  compose_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211d/docker-compose.yaml": "services:\n  docker_compose_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Found multiple config files with supported names: /private/tmp/llmrun-2026-12-11/oracle/work/case-071/zq1211d/compose.yaml, /private/tmp/llmrun-2026-12-11/oracle/work/case-071/zq1211d/docker-compose.yaml\"",
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Using /private/tmp/llmrun-2026-12-11/oracle/work/case-071/zq1211d/compose.yaml\""
+  ],
+  "name": "zq1211d",
+  "services": [
+   "compose_yaml"
+  ],
+  "values": {
+   "compose_yaml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "both:compose.yaml+docker-compose.yml",
+  "tree": {
+   "zq1211d/compose.yaml": "services:\n  compose_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211d/docker-compose.yml": "services:\n  docker_compose_yml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Found multiple config files with supported names: /private/tmp/llmrun-2026-12-11/oracle/work/case-072/zq1211d/compose.yaml, /private/tmp/llmrun-2026-12-11/oracle/work/case-072/zq1211d/docker-compose.yml\"",
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Using /private/tmp/llmrun-2026-12-11/oracle/work/case-072/zq1211d/compose.yaml\""
+  ],
+  "name": "zq1211d",
+  "services": [
+   "compose_yaml"
+  ],
+  "values": {
+   "compose_yaml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "both:compose.yml+docker-compose.yaml",
+  "tree": {
+   "zq1211d/compose.yml": "services:\n  compose_yml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211d/docker-compose.yaml": "services:\n  docker_compose_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Found multiple config files with supported names: /private/tmp/llmrun-2026-12-11/oracle/work/case-073/zq1211d/compose.yml, /private/tmp/llmrun-2026-12-11/oracle/work/case-073/zq1211d/docker-compose.yaml\"",
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Using /private/tmp/llmrun-2026-12-11/oracle/work/case-073/zq1211d/compose.yml\""
+  ],
+  "name": "zq1211d",
+  "services": [
+   "compose_yml"
+  ],
+  "values": {
+   "compose_yml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "both:compose.yml+docker-compose.yml",
+  "tree": {
+   "zq1211d/compose.yml": "services:\n  compose_yml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211d/docker-compose.yml": "services:\n  docker_compose_yml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Found multiple config files with supported names: /private/tmp/llmrun-2026-12-11/oracle/work/case-074/zq1211d/compose.yml, /private/tmp/llmrun-2026-12-11/oracle/work/case-074/zq1211d/docker-compose.yml\"",
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Using /private/tmp/llmrun-2026-12-11/oracle/work/case-074/zq1211d/compose.yml\""
+  ],
+  "name": "zq1211d",
+  "services": [
+   "compose_yml"
+  ],
+  "values": {
+   "compose_yml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "both:docker-compose.yaml+docker-compose.yml",
+  "tree": {
+   "zq1211d/docker-compose.yaml": "services:\n  docker_compose_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211d/docker-compose.yml": "services:\n  docker_compose_yml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Found multiple config files with supported names: /private/tmp/llmrun-2026-12-11/oracle/work/case-075/zq1211d/docker-compose.yml, /private/tmp/llmrun-2026-12-11/oracle/work/case-075/zq1211d/docker-compose.yaml\"",
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Using /private/tmp/llmrun-2026-12-11/oracle/work/case-075/zq1211d/docker-compose.yml\""
+  ],
+  "name": "zq1211d",
+  "services": [
+   "docker_compose_yml"
+  ],
+  "values": {
+   "docker_compose_yml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "all-four",
+  "tree": {
+   "zq1211d/compose.yaml": "services:\n  compose_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211d/compose.yml": "services:\n  compose_yml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211d/docker-compose.yaml": "services:\n  docker_compose_yaml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "zq1211d/docker-compose.yml": "services:\n  docker_compose_yml:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "zq1211d",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Found multiple config files with supported names: /private/tmp/llmrun-2026-12-11/oracle/work/case-076/zq1211d/compose.yaml, /private/tmp/llmrun-2026-12-11/oracle/work/case-076/zq1211d/compose.yml, /private/tmp/llmrun-2026-12-11/oracle/work/case-076/zq1211d/docker-compose.yml, /private/tmp/llmrun-2026-12-11/oracle/work/case-076/zq1211d/docker-compose.yaml\"",
+   "time=\"2026-12-11T15:00:30+05:30\" level=warning msg=\"Using /private/tmp/llmrun-2026-12-11/oracle/work/case-076/zq1211d/compose.yaml\""
+  ],
+  "name": "zq1211d",
+  "services": [
+   "compose_yaml"
+  ],
+  "values": {
+   "compose_yaml": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "parent:one-up",
+  "tree": {
+   "rootzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "rootzq1211/sub": null
+  },
+  "cwd": "rootzq1211/sub",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "rootzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "parent:three-up",
+  "tree": {
+   "rootzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "rootzq1211/a/b/c": null
+  },
+  "cwd": "rootzq1211/a/b/c",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "rootzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "parent:env",
+  "tree": {
+   "rootzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "rootzq1211/.env": "X=project\n",
+   "rootzq1211/sub/.env": "X=cwd\nY=cwd\n"
+  },
+  "cwd": "rootzq1211/sub",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "rootzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "cwd",
+    "Y": "cwd"
+   }
+  }
+ },
+ {
+  "case": "parent:nearest",
+  "tree": {
+   "rootzq1211/compose.yaml": "services:\n  outer:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "rootzq1211/mid/docker-compose.yml": "services:\n  inner:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "rootzq1211/mid/sub": null
+  },
+  "cwd": "rootzq1211/mid/sub",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "mid",
+  "services": [
+   "inner"
+  ],
+  "values": {
+   "inner": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "parent:override-only-here",
+  "tree": {
+   "rootzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "rootzq1211/sub/compose.override.yaml": "services:\n  extra:\n    image: alpine:3.20\n"
+  },
+  "cwd": "rootzq1211/sub",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "rootzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "f:sub-from-parent",
+  "tree": {
+   "topzq1211/.env": "X=cwd\n",
+   "topzq1211/subzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "topzq1211/subzq1211/.env": "X=filedir\n"
+  },
+  "cwd": "topzq1211",
+  "args": [
+   "-f",
+   "subzq1211/compose.yaml"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "subzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "filedir",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "f:sub-no-env-there",
+  "tree": {
+   "topzq1211/.env": "X=cwd\nY=cwd\n",
+   "topzq1211/subzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "topzq1211",
+  "args": [
+   "-f",
+   "subzq1211/compose.yaml"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "subzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pd:with-default-file",
+  "tree": {
+   "topzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "topzq1211/.env": "X=filedir\n",
+   "topzq1211/pdzq1211/.env": "X=projectdir\n"
+  },
+  "cwd": "topzq1211",
+  "args": [
+   "--project-directory",
+   "pdzq1211"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "pdzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "projectdir",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pd:with-f",
+  "tree": {
+   "topzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "topzq1211/.env": "X=filedir\n",
+   "topzq1211/pdzq1211/.env": "X=projectdir\n"
+  },
+  "cwd": "topzq1211",
+  "args": [
+   "-f",
+   "compose.yaml",
+   "--project-directory",
+   "pdzq1211"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "pdzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "projectdir",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "pd:finds-file-there",
+  "tree": {
+   "topzq1211/pdzq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "topzq1211/pdzq1211/.env": "X=pd\n"
+  },
+  "cwd": "topzq1211",
+  "args": [
+   "--project-directory",
+   "pdzq1211"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "pdzq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "pd",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "envfile:replaces",
+  "tree": {
+   "ezq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "ezq1211/.env": "X=dotenv\nY=dotenv\n",
+   "ezq1211/custom.env": "X=custom\n"
+  },
+  "cwd": "ezq1211",
+  "args": [
+   "--env-file",
+   "custom.env"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "ezq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "custom",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "envfile:twice",
+  "tree": {
+   "ezq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "ezq1211/.env": "X=dotenv\nY=dotenv\n",
+   "ezq1211/custom.env": "X=custom\n",
+   "ezq1211/more.env": "Y=more\n"
+  },
+  "cwd": "ezq1211",
+  "args": [
+   "--env-file",
+   "custom.env",
+   "--env-file",
+   "more.env"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "ezq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "custom",
+    "Y": "more"
+   }
+  }
+ },
+ {
+  "case": "envfile:missing",
+  "tree": {
+   "ezq1211/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "ezq1211/.env": "X=dotenv\nY=dotenv\n",
+   "ezq1211/custom.env": "X=custom\n"
+  },
+  "cwd": "ezq1211",
+  "args": [
+   "--env-file",
+   "nope.env"
+  ],
+  "env": {},
+  "rc": 15,
+  "stderr": [
+   "Couldn't find env file: /private/tmp/llmrun-2026-12-11/oracle/work/case-089/ezq1211/nope.env"
+  ]
+ },
+ {
+  "case": "envfile:relative-to-cwd",
+  "tree": {
+   "ezq1211/sub/compose.yaml": "services:\n  web:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "ezq1211/custom.env": "X=cwdrelative\n",
+   "ezq1211/sub/custom.env": "X=filerelative\n"
+  },
+  "cwd": "ezq1211",
+  "args": [
+   "-f",
+   "sub/compose.yaml",
+   "--env-file",
+   "custom.env"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "sub",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "cwdrelative",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "stdin",
+  "tree": {
+   "szq1211/.env": "X=cwd\n"
+  },
+  "cwd": "szq1211",
+  "args": [
+   "-f",
+   "-"
+  ],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "szq1211",
+  "services": [
+   "web"
+  ],
+  "values": {
+   "web": {
+    "X": "cwd",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "cf:colon",
+  "tree": {
+   "czq1211/a.yaml": "services:\n  alpha:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "czq1211/b.yaml": "services:\n  beta:\n    image: alpine:3.20\n",
+   "czq1211/compose.yaml": "services:\n  plain:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "czq1211",
+  "args": [],
+  "env": {
+   "COMPOSE_FILE": "a.yaml:b.yaml"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "czq1211",
+  "services": [
+   "alpha",
+   "beta"
+  ],
+  "values": {
+   "alpha": {
+    "X": "unset",
+    "Y": "unset"
+   },
+   "beta": {
+    "X": null,
+    "Y": null
+   }
+  }
+ },
+ {
+  "case": "cf:semicolon",
+  "tree": {
+   "czq1211/a.yaml": "services:\n  alpha:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "czq1211/b.yaml": "services:\n  beta:\n    image: alpine:3.20\n",
+   "czq1211/compose.yaml": "services:\n  plain:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "czq1211",
+  "args": [],
+  "env": {
+   "COMPOSE_FILE": "a.yaml;b.yaml"
+  },
+  "rc": 14,
+  "stderr": [
+   "stat /private/tmp/llmrun-2026-12-11/oracle/work/case-093/czq1211/a.yaml;b.yaml: no such file or directory"
+  ]
+ },
+ {
+  "case": "cf:comma",
+  "tree": {
+   "czq1211/a.yaml": "services:\n  alpha:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "czq1211/b.yaml": "services:\n  beta:\n    image: alpine:3.20\n",
+   "czq1211/compose.yaml": "services:\n  plain:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "czq1211",
+  "args": [],
+  "env": {
+   "COMPOSE_FILE": "a.yaml,b.yaml"
+  },
+  "rc": 14,
+  "stderr": [
+   "stat /private/tmp/llmrun-2026-12-11/oracle/work/case-094/czq1211/a.yaml,b.yaml: no such file or directory"
+  ]
+ },
+ {
+  "case": "cf:separator-semicolon",
+  "tree": {
+   "czq1211/a.yaml": "services:\n  alpha:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "czq1211/b.yaml": "services:\n  beta:\n    image: alpine:3.20\n",
+   "czq1211/compose.yaml": "services:\n  plain:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "czq1211",
+  "args": [],
+  "env": {
+   "COMPOSE_FILE": "a.yaml;b.yaml",
+   "COMPOSE_PATH_SEPARATOR": ";"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "czq1211",
+  "services": [
+   "alpha",
+   "beta"
+  ],
+  "values": {
+   "alpha": {
+    "X": "unset",
+    "Y": "unset"
+   },
+   "beta": {
+    "X": null,
+    "Y": null
+   }
+  }
+ },
+ {
+  "case": "cf:dotenv",
+  "tree": {
+   "czq1211/a.yaml": "services:\n  alpha:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "czq1211/b.yaml": "services:\n  beta:\n    image: alpine:3.20\n",
+   "czq1211/compose.yaml": "services:\n  plain:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "czq1211/.env": "COMPOSE_FILE=a.yaml:b.yaml\n"
+  },
+  "cwd": "czq1211",
+  "args": [],
+  "env": {},
+  "rc": 0,
+  "stderr": [],
+  "name": "czq1211",
+  "services": [
+   "alpha",
+   "beta"
+  ],
+  "values": {
+   "alpha": {
+    "X": "unset",
+    "Y": "unset"
+   },
+   "beta": {
+    "X": null,
+    "Y": null
+   }
+  }
+ },
+ {
+  "case": "cf:against-f",
+  "tree": {
+   "czq1211/a.yaml": "services:\n  alpha:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "czq1211/b.yaml": "services:\n  beta:\n    image: alpine:3.20\n",
+   "czq1211/compose.yaml": "services:\n  plain:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "czq1211",
+  "args": [
+   "-f",
+   "compose.yaml"
+  ],
+  "env": {
+   "COMPOSE_FILE": "a.yaml:b.yaml"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "czq1211",
+  "services": [
+   "plain"
+  ],
+  "values": {
+   "plain": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "cf:single",
+  "tree": {
+   "czq1211/a.yaml": "services:\n  alpha:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "czq1211/b.yaml": "services:\n  beta:\n    image: alpine:3.20\n",
+   "czq1211/compose.yaml": "services:\n  plain:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "czq1211",
+  "args": [],
+  "env": {
+   "COMPOSE_FILE": "a.yaml"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "czq1211",
+  "services": [
+   "alpha"
+  ],
+  "values": {
+   "alpha": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "cf:subdir-relative",
+  "tree": {
+   "czq1211/conf/a.yaml": "services:\n  alpha:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n",
+   "czq1211/run": null
+  },
+  "cwd": "czq1211/run",
+  "args": [],
+  "env": {
+   "COMPOSE_FILE": "../conf/a.yaml"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "conf",
+  "services": [
+   "alpha"
+  ],
+  "values": {
+   "alpha": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ },
+ {
+  "case": "cf:name-from-file-dir",
+  "tree": {
+   "czq1211/confzq1211/a.yaml": "services:\n  alpha:\n    image: alpine:3.20\n    environment:\n      X: ${X:-unset}\n      Y: ${Y:-unset}\n"
+  },
+  "cwd": "czq1211",
+  "args": [],
+  "env": {
+   "COMPOSE_FILE": "confzq1211/a.yaml"
+  },
+  "rc": 0,
+  "stderr": [],
+  "name": "confzq1211",
+  "services": [
+   "alpha"
+  ],
+  "values": {
+   "alpha": {
+    "X": "unset",
+    "Y": "unset"
+   }
+  }
+ }
+]

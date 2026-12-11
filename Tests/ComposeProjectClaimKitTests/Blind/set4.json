@@ -1,0 +1,352 @@
+[
+  {
+    "id": "c07",
+    "kind": "correct",
+    "question": "I renamed my checkout `shop` to `shop-old` and cloned a fresh copy as `shop`. Then:\n\n```\n$ cd ~/code/shop-old\n$ docker compose ps\nNAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS\n$ docker ps --format '{{.Names}}'\nshop-web-1\nshop-db-1\n```\n\nWhy does compose see nothing?",
+    "answer": "Compose finds a project's containers by the `com.docker.compose.project` label, and the project name follows the folder unless something else sets it. In `shop-old` the default name is now `shop-old`, so `docker compose ps` looks for that project and finds nothing. `shop-web-1` and `shop-db-1` still belong to project `shop`. Your fresh clone in `shop/` is also project `shop`, so an `up` there will treat those containers as its own. To manage the old stack from the renamed folder, pass the old name: `docker compose -p shop ps` or `docker compose -p shop down`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w03",
+    "kind": "wrong",
+    "question": "Both `docker-compose.yml` and `docker-compose.yaml` exist in the folder. Which one does `docker compose up` use?",
+    "answer": "Compose uses just one of them and prints a warning naming the file it picked; it does not merge them and does not fail. It picks `docker-compose.yaml`, since the `.yaml` extension is preferred. If a `compose.yaml` were also present, that would beat both.",
+    "wrong_claim": "It picks `docker-compose.yaml`, since the `.yaml` extension is preferred."
+  },
+  {
+    "id": "n06",
+    "kind": "neighbour",
+    "question": "My Express app reads `process.env.DB_URL`, but it's `undefined` when I run `node server.js`, even though the project's `.env` has `DB_URL=...`.",
+    "answer": "Node doesn't load `.env` by itself. Either install `dotenv` and call `require('dotenv').config()` at startup, or, on Node 20.6 and later, run `node --env-file=.env server.js`. Note that `dotenv` won't overwrite a variable that is already set in the environment unless you pass `override: true`. Inside a container the same applies: the variables have to reach the process, e.g. through `env_file:` or `environment:` on the service.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c14",
+    "kind": "correct",
+    "question": "Our shared drive folder is literally `R&D_Orders (copy)`. Compose didn't complain at all. What project name did it pick?",
+    "answer": "`rd_orderscopy`. Folder names are normalised silently: lowercased, then every character other than `a-z`, `0-9`, `_` and `-` is dropped. So the `&`, the space and both parentheses vanish. Containers will be `rd_orderscopy-<service>-1`. Run `docker compose config` if you want to check first; its output starts with the resolved `name:`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c02",
+    "kind": "correct",
+    "question": "We run integration tests on two self-hosted GitHub Actions runners that live on the same VM. Each job does `docker compose up -d` from the checkout root. When two runs overlap they stop each other's containers. What's going on and what's the clean fix?",
+    "answer": "Both jobs end up with the same Compose project name.\n\nWhy: with no `-p`, no `COMPOSE_PROJECT_NAME` and no top-level `name:`, the project name falls back to the name of the project directory, the folder that holds the compose file. Actions checks a repo out into `_work/<repo>/<repo>` under each runner's folder (`/home/runner/work/<repo>/<repo>` on GitHub-hosted runners), so both checkouts sit in folders with the same name. Same project name means the same containers (`<project>-<service>-1`), the same `<project>_default` network and the same volumes, and the second `up` takes over what the first one created.\n\nFix: give every run its own name in the job's `env:` block:\n\n```yaml\nenv:\n  COMPOSE_PROJECT_NAME: it-${{ github.run_id }}-${{ github.run_attempt }}\n```\n\nAn exported `COMPOSE_PROJECT_NAME` outranks a `COMPOSE_PROJECT_NAME` in `.env` and any `name:` in the file; only `-p` is consulted before it. Two caveats:\n\n- The value is used as given, not cleaned up. Building it from `${{ github.ref_name }}` is a bad idea: a branch such as `Fix/Login` has an uppercase letter and a slash, and Compose stops with `invalid project name` (exit 15).\n- Tear down with the same variable set, e.g. a last step with `if: always()` that runs `docker compose down -v`, or the per-run stacks pile up.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w08",
+    "kind": "wrong",
+    "question": "Healthcheck script runs `docker inspect shop_db_1` right after `docker compose up -d` (Compose 2.32, project `shop`). Is that the right name?",
+    "answer": "Yes, `shop_db_1` is the name Compose v2 gives the first `db` container of project `shop`. The default network is `shop_default`. If you'd rather not depend on naming at all, use `docker inspect $(docker compose ps -q db)`.",
+    "wrong_claim": "Yes, `shop_db_1` is the name Compose v2 gives the first `db` container of project `shop`."
+  },
+  {
+    "id": "n02",
+    "kind": "neighbour",
+    "question": "`docker compose up -d --scale web=3` fails with `port is already allocated`. Why?",
+    "answer": "Your `web` service publishes a fixed host port, something like `\"8080:80\"`. Only one container can bind host port 8080, so the second and third replicas fail to start. Publish just the container port (`\"80\"`) so Docker assigns a free host port to each replica, or drop the published port and put a reverse proxy in front of the replicas.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c21",
+    "kind": "correct",
+    "question": "Our Jenkins templating sometimes renders an empty variable into the job environment:\n\n```\n$ env | grep COMPOSE\nCOMPOSE_PROJECT_NAME=\n$ cat .env\nCOMPOSE_PROJECT_NAME=reports\n```\n\nDoes the empty one break anything?",
+    "answer": "No. An empty `COMPOSE_PROJECT_NAME` in the environment is skipped, neither used nor rejected, so the next source has the final say: your `.env` gives `reports`, and the containers are `reports-<service>-1`. If the `.env` line were empty too, Compose would fall through to `name:` and then to the folder name.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c19",
+    "kind": "correct",
+    "question": "Why does `docker compose -p my.app up` fail? Dots aren't allowed?",
+    "answer": "Not in `-p`. That value is used exactly as given and checked: lowercase letters, digits, `-` and `_` only, starting with a letter or digit. The dot stops the command with exit 15. A folder called `my.app` is treated differently: as the fallback name it is cleaned up silently to `myapp`. A leading digit is fine either way, so `-p 2app` works.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w04",
+    "kind": "wrong",
+    "question": "From the repo root I run `docker compose -f services/api/compose.yaml up -d`. The root `.env` has `API_PORT=8080`; `services/api/` has no `.env`. The file maps `\"${API_PORT}:3000\"`. Which host port do I get?",
+    "answer": "The project directory is `services/api`, the folder of the compose file, so the project is named `api` unless something else sets it. Since `services/api` has no `.env`, Compose falls back to the `.env` in the directory you ran it from, so `${API_PORT}` is `8080`. If you want to name that file explicitly, `--env-file .env` does it; the path is resolved against your current directory.",
+    "wrong_claim": "Since `services/api` has no `.env`, Compose falls back to the `.env` in the directory you ran it from, so `${API_PORT}` is `8080`."
+  },
+  {
+    "id": "c09",
+    "kind": "correct",
+    "question": "Opened a GitHub Codespace on our repo `Inventory-UI` and ran `docker compose up -d` from the workspace root. What will the containers and network be called?",
+    "answer": "Codespaces clones the repo into `/workspaces/Inventory-UI`, and that folder is the project directory. Compose lowercases the folder name and keeps the hyphen, so the project is `inventory-ui`: containers `inventory-ui-<service>-1`, default network `inventory-ui_default`. That holds only if nothing ranks above the folder name: no `-p`, no `COMPOSE_PROJECT_NAME` in the environment or `.env`, and no `name:` in the file.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n09",
+    "kind": "neighbour",
+    "question": "Can one compose file pull in another, e.g. a shared `infra/compose.yaml` with Postgres?",
+    "answer": "Yes, with the top-level `include:` element (Compose 2.20 and later):\n\n```yaml\ninclude:\n  - infra/compose.yaml\nservices:\n  api:\n    build: .\n    depends_on: [postgres]\n```\n\nRelative paths inside the included file (build contexts, bind mounts, env files) resolve against that file's own folder. If the included file defines a resource with the same name as one in your file, Compose reports a conflict instead of merging; use multiple `-f` files when you want override-style merging.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c30",
+    "kind": "correct",
+    "question": "Makefile wants one stack per git branch: `docker compose -p $(BRANCH) up -d` with `BRANCH := $(shell git rev-parse --abbrev-ref HEAD)`. Works on `main`, breaks on feature branches. Why?",
+    "answer": "`git rev-parse --abbrev-ref HEAD` prints the branch name as is, e.g. `feature/Login-Page`. `-p` values are not normalised, so the slash and the capitals stop the command with `invalid project name` (exit 15). Sanitise in the Makefile:\n\n```make\nBRANCH := $(shell git rev-parse --abbrev-ref HEAD | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9_-]/-/g')\n```\n\nThat turns `feature/Login-Page` into `feature-login-page`, and the containers become `feature-login-page-web-1`. A branch that starts with `_` would still be refused, because `-p` must start with a letter or digit.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c05",
+    "kind": "correct",
+    "question": "repo has compose.yaml and an old docker-compose.yml nobody deleted. does compose merge them?",
+    "answer": "No. It uses one, `compose.yaml`, and ignores `docker-compose.yml`. You get a warning (`Found multiple config files with supported names: ...` followed by `Using .../compose.yaml`), but it doesn't fail. If you really want both combined, pass them explicitly with `-f compose.yaml -f docker-compose.yml`; the later file overrides the earlier one.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w10",
+    "kind": "wrong",
+    "question": "Shell session:\n\n```\n$ pwd\n/srv/monorepo/apps/ledger/migrations\n$ ls -a\n.  ..  001_init.sql\n$ docker compose up -d\n```\n\n`compose.yaml` is in `apps/ledger`. What's the project name?",
+    "answer": "There's no compose file in `migrations/`, so Compose walks up and uses `apps/ledger/compose.yaml`. The default project name comes from the directory you ran the command in, so it will be `migrations`. There's no `.env` in `migrations/` either, so the one in `apps/ledger/` is read if it exists. `docker compose ls` will confirm.",
+    "wrong_claim": "The default project name comes from the directory you ran the command in, so it will be `migrations`."
+  },
+  {
+    "id": "c23",
+    "kind": "correct",
+    "question": "I keep mixing up which `.env` Compose reads. Layout: `repo/.env`, `repo/app/compose.yaml`, `repo/app/.env`, and `repo/app/tools/` with no `.env`. Can you tabulate it?",
+    "answer": "| Run from | Command | Project directory | `.env` read |\n|---|---|---|---|\n| `repo` | `docker compose -f app/compose.yaml up` | `repo/app` | `repo/app/.env` (not `repo/.env`) |\n| `repo/app` | `docker compose up` | `repo/app` | `repo/app/.env` |\n| `repo/app/tools` | `docker compose up` | `repo/app` (found by walking up) | `repo/app/.env`, because `tools/` has none |\n| `repo` | `docker compose --project-directory app up` | `repo/app` | `repo/app/.env` |\n| `repo` | `docker compose --env-file .env -f app/compose.yaml up` | `repo/app` | only `repo/.env`: it replaces `repo/app/.env`, and the path is relative to where you ran it |\n\nIn every row the project name falls back to `app`, unless the env file that is read sets `COMPOSE_PROJECT_NAME`. Row 3 has a twist: if you later add a `.env` inside `tools/`, that file is read instead of `repo/app/.env` when you run from `tools/`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n04",
+    "kind": "neighbour",
+    "question": "`docker volume ls` shows dozens of volumes with long hex names on our build box. Safe to delete?",
+    "answer": "Those are anonymous volumes, created for `VOLUME` lines in images or unnamed mounts. `docker volume ls -f dangling=true` lists only the ones no container references. `docker volume prune` removes unused anonymous volumes; since Docker Engine 23 it leaves named volumes alone unless you add `--all`. A volume still attached to a container, even a stopped one, is not removed.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c12",
+    "kind": "correct",
+    "question": "Can I put two files in COMPOSE_FILE on my Mac?",
+    "answer": "Yes, colon-separated: `COMPOSE_FILE=compose.yaml:compose.dev.yaml`. A `;` or `,` is not a separator on macOS or Linux (Compose tries to `stat` the whole string as one path and fails), unless you change it with `COMPOSE_PATH_SEPARATOR`. And `-f` on the command line wins: if you pass one, `COMPOSE_FILE` is ignored.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c01",
+    "kind": "correct",
+    "question": "Cloned github.com/acme/OrderService and ran `docker compose up -d` in the clone. The compose file has no `name:`, there's no `.env`, nothing exported. What's the web container called?",
+    "answer": "`orderservice-web-1`. `git clone` names the folder after the repo with its capitals intact, so it's `OrderService` on disk. With no `-p`, no `COMPOSE_PROJECT_NAME` and no `name:`, the folder name is the fallback, and Compose lowercases it without complaint.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w06",
+    "kind": "wrong",
+    "question": "Linux CI agent, we set `COMPOSE_FILE=compose.yaml,compose.ci.yaml`. Is that supported?",
+    "answer": "Notes on `COMPOSE_FILE`:\n\n- On Linux and macOS a comma works as the separator in `COMPOSE_FILE`, so both files are read.\n- You can set `COMPOSE_FILE` in `.env` as well as in the environment.\n- Any `-f` on the command line makes Compose ignore `COMPOSE_FILE` entirely.\n- Paths in it are relative to the current directory, and the first file's folder becomes the project directory.",
+    "wrong_claim": "On Linux and macOS a comma works as the separator in `COMPOSE_FILE`, so both files are read."
+  },
+  {
+    "id": "c25",
+    "kind": "correct",
+    "question": "`repo/scripts/deploy.sh`:\n\n```sh\ncd \"$(dirname \"$0\")\"\ndocker compose -f ../compose.yaml --env-file envs/prod.env up -d\n```\n\n`prod.env` is at `repo/scripts/envs/prod.env`. Will the script find it?",
+    "answer": "Yes. `--env-file` is resolved against the current directory, not the compose file's folder, and after the `cd` the current directory is `repo/scripts`, so it reads `repo/scripts/envs/prod.env`. The project directory is `repo` (the folder of `../compose.yaml`), and `prod.env` replaces `repo/.env` for this run, so anything only in `repo/.env` is unset. If the path were wrong you'd get `Couldn't find env file` and exit code 15, not a silent fallback.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n10",
+    "kind": "neighbour",
+    "question": "I created the app with `rails new shop_front`, later renamed the project folder to `storefront`. Why does `config/application.rb` still say `module ShopFront`?",
+    "answer": "`rails new` generates the module name once, by camelizing the app name you passed, and writes it into `config/application.rb`. Renaming the folder doesn't touch any generated file. The same goes for `config/database.yml`, whose database names (`shop_front_development`, `shop_front_test`) were also derived from the original name. To change them, edit the module name and the database names yourself.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c18",
+    "kind": "correct",
+    "question": "Monorepo with `frontend/web/compose.yaml` and `backend/web/compose.yaml`. Bringing one up recreates containers from the other and prints something about orphan containers. Why?",
+    "answer": "Both project directories are named `web`, so both get project name `web` and share containers, the `web_default` network and volumes. Services that both files define get recreated from whichever file ran last, and the other file's remaining services show up in the `Found orphan containers` warning (which suggests `--remove-orphans`; don't, it would delete the other stack's containers). Put a top-level `name:` in each file, e.g. `name: frontend-web` and `name: backend-web`. `name:` only loses to `-p` and `COMPOSE_PROJECT_NAME`, so the folder name stops mattering.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c27",
+    "kind": "correct",
+    "question": "`.env` says `COMPOSE_PROJECT_NAME=demo` but `docker compose ls` lists my stack as `sandbox`. No `-p` anywhere.",
+    "answer": "Something in your environment sets it; check with `echo $COMPOSE_PROJECT_NAME`. The `.env` value loses to an exported variable of the same name. That's the general rule for `.env`: it never overrides what's already in the environment. Usual suspects are a shell profile, direnv, or an IDE run configuration.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w01",
+    "kind": "wrong",
+    "question": "Repo cloned as `Billing.Api`. We don't set a project name anywhere. What will the web container be called?",
+    "answer": "Compose falls back to the folder name since nothing else sets one, and folder names are cleaned up silently rather than rejected. The container will be `billing.api-web-1`. If you'd rather control it, add `name: billing-api` at the top of the compose file.",
+    "wrong_claim": "The container will be `billing.api-web-1`."
+  },
+  {
+    "id": "c04",
+    "kind": "correct",
+    "question": "Follow-up, here's my terminal:\n\n```\n$ pwd\n/home/maya/platform/services/api/scripts\n$ ls -a\n.  ..  seed.sh\n$ docker compose up -d\n$ docker compose ls\nNAME   STATUS       CONFIG FILES\napi    running(2)   /home/maya/platform/services/api/compose.yaml\n```\n\nWhy is the project `api` when I'm sitting in `scripts`?",
+    "answer": "Because `scripts/` has no compose file, Compose walked up to the nearest folder that has one, `services/api/`, and that folder became the project directory. The default name comes from the project directory, not from where you typed the command, so it's `api`, and the containers are `api-<service>-1`. Your `ls -a` also shows no `.env` in `scripts/`, so the `.env` that was read (if there is one) is `services/api/.env`. If you ever drop a `.env` into `scripts/`, that one would be read instead when you run from there.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n07",
+    "kind": "neighbour",
+    "question": "An `adminer` service has `profiles: [debug]`. How do I switch it on in CI without changing the commands?",
+    "answer": "Set `COMPOSE_PROFILES=debug` in the job environment; separate several with commas (`COMPOSE_PROFILES=debug,metrics`). It has the same effect as `--profile debug`. Services with no `profiles:` key always start; a service with a profile starts only when one of its profiles is active, or when you name it explicitly on the command line.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c16",
+    "kind": "correct",
+    "question": "Can the top-level `name:` use variables? We'd like `name: ${TEAM}-sandbox` with `TEAM` defined in `.env`.",
+    "answer": "Yes. `name:` is interpolated like the rest of the file, `.env` included: with `TEAM=growth` in `.env` the project is `growth-sandbox`. If `TEAM` is also exported in your shell, the shell value is the one substituted. Keep in mind `name:` only matters if there's no `-p` and no `COMPOSE_PROJECT_NAME` (shell or `.env`); those outrank it.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c10",
+    "kind": "correct",
+    "question": "CI runs `docker compose --env-file ci.env up -d`. Our `.env` has `DB_PASSWORD` and `LOG_LEVEL`; `ci.env` only has `LOG_LEVEL=debug`. Now `${DB_PASSWORD}` comes out blank. Bug?",
+    "answer": "Not a bug. `--env-file` replaces the project `.env` instead of layering on top of it, so keys that exist only in `.env` are unset for that run. Compose says so while loading:\n\n```\nThe \"DB_PASSWORD\" variable is not set. Defaulting to a blank string.\n```\n\nEither copy `DB_PASSWORD` into `ci.env`, or pass both files: `--env-file .env --env-file ci.env`. The flag can be repeated and every file given is read. Both paths are relative to the directory you run the command from, not to the compose file.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w09",
+    "kind": "wrong",
+    "question": "`docker compose -f base.yaml -f staging.yaml up -d`; `base.yaml` has `name: shop`, `staging.yaml` has `name: shop-staging`. What's the project?",
+    "answer": "With several files that set `name:`, the first file's value is kept, so the project is `shop`. A shell `COMPOSE_PROJECT_NAME` or `-p` would override either one. The project directory is the folder of `base.yaml`.",
+    "wrong_claim": "With several files that set `name:`, the first file's value is kept, so the project is `shop`."
+  },
+  {
+    "id": "c29",
+    "kind": "correct",
+    "question": "Our build tool creates temp dirs like `_build-1234` and runs `docker compose up` inside. Also thinking of passing the same string as `-p`. Any issue?",
+    "answer": "Two different outcomes:\n\n- As a folder name it's fine: the fallback name is normalised, and a leading `_` is dropped, so the project is `build-1234` and the containers are `build-1234-web-1` etc.\n- As `-p _build-1234` or `COMPOSE_PROJECT_NAME=_build-1234` it is refused with exit 15. Those values are not normalised and must start with a letter or digit.\n\nSo either leave the name to the folder, or pass `-p build-1234` without the underscore.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n03",
+    "kind": "neighbour",
+    "question": "Service has `env_file: ./config/app.env` containing `PORT=4000`, and the compose file uses `ports: - \"${PORT}:4000\"`. The mapping comes out with an empty host port. Why doesn't it pick up PORT?",
+    "answer": "`env_file:` only sets variables in that container's environment at runtime. It isn't used to interpolate `${...}` in the compose file, so `${PORT}` in `ports:` resolves from the variables Compose uses for interpolation, not from `app.env`. Inside the container, `PORT=4000` is set as expected. If the same key is in both `env_file:` and `environment:`, `environment:` wins.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c22",
+    "kind": "correct",
+    "question": "Plain Jenkins Pipeline job `checkout-api`, `compose.yaml` at the workspace root, no name set anywhere. Occasionally two builds run at once. Do they collide?",
+    "answer": "Not by default, but only by accident. Jenkins gives a concurrent build a workspace with an `@2` suffix, so the second build runs in `checkout-api@2`. The project name falls back to that folder name, and the `@` is dropped silently: build one is `checkout-api`, build two is `checkout-api2` (containers `checkout-api2-<service>-1`). Make it deliberate with `COMPOSE_PROJECT_NAME=checkout-api-${BUILD_NUMBER}` in the pipeline environment; `BUILD_NUMBER` is always set by Jenkins, and a hyphen plus digits passes validation.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c08",
+    "kind": "correct",
+    "question": "Added `COMPOSE_PROJECT_NAME=Payments` to `.env` and now every compose command dies with exit 15. `name: Payments` in the YAML worked fine before. What's the difference?",
+    "answer": "`COMPOSE_PROJECT_NAME` (from `.env` or the shell) and `-p` are taken literally and validated; they are not normalised. The capital P fails with:\n\n```\ninvalid project name \"Payments\": must consist only of lowercase alphanumeric characters, hyphens, and underscores as well as start with a letter or number\n```\n\n`name:` in the file, by contrast, is lowercased silently, which is why it gave you `payments`. Write `COMPOSE_PROJECT_NAME=payments` and the containers keep their `payments-<service>-1` names.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w05",
+    "kind": "wrong",
+    "question": "Release script, run from the repo root: `docker compose -f deploy/compose.yaml --env-file prod.env up -d`. `prod.env` lives in `deploy/`. Will that work?",
+    "answer": "Yes: the `--env-file` path is resolved relative to the compose file's folder, so `prod.env` means `deploy/prod.env`. `--env-file` always replaces the project `.env` (here `deploy/.env`) rather than adding to it, so keys that only exist there are unset. The project directory is `deploy`, the folder of the compose file.",
+    "wrong_claim": "Yes: the `--env-file` path is resolved relative to the compose file's folder, so `prod.env` means `deploy/prod.env`."
+  },
+  {
+    "id": "c13",
+    "kind": "correct",
+    "question": "A script renders the compose YAML and pipes it in: `./render.sh | docker compose -f - up -d`, run from `/opt/jobs/nightly`. What's the project, and which `.env`?",
+    "answer": "With `-f -` there is no file folder to go by, so the project directory is the current directory, `/opt/jobs/nightly`. With nothing else setting a name, the project is `nightly`, and `.env` is read from `/opt/jobs/nightly/.env`. If the rendered YAML carries a top-level `name:`, that beats the folder name.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n08",
+    "kind": "neighbour",
+    "question": "`docker compose exec db psql -U app` works locally, but in CI it fails with `the input device is not a TTY`.",
+    "answer": "`exec` allocates a TTY by default and the CI runner has no terminal. Add `-T`: `docker compose exec -T db psql -U app -c 'select 1'`. `exec` only works on a running container; for a one-off container use `docker compose run --rm db ...` instead. If the service has several replicas, `--index 2` targets the second one.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c26",
+    "kind": "correct",
+    "question": "Renamed `docker-compose.yml` to `app.yml` for clarity. Now `docker compose up` says `no configuration file provided: not found`.",
+    "answer": "Automatic discovery only knows four names: `compose.yaml`, `compose.yml`, `docker-compose.yml` and `docker-compose.yaml`. `app.yml` is never picked up on its own, hence the error (exit code 14). Options: rename it to `compose.yaml`, the name the Compose spec prefers; pass `-f app.yml` every time; or set `COMPOSE_FILE=app.yml` in your shell or in the `.env` next to it.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c03",
+    "kind": "correct",
+    "question": "Monorepo, ~20 services, and people set the project name in different places. What's the actual order Compose uses?",
+    "answer": "Highest first:\n\n| # | Source | Cleaned up? |\n|---|---|---|\n| 1 | `-p` / `--project-name` | no: an invalid value stops the command (exit 15) |\n| 2 | `COMPOSE_PROJECT_NAME` exported in the shell | no |\n| 3 | `COMPOSE_PROJECT_NAME` in the project's `.env` | no |\n| 4 | top-level `name:` (with several `-f` files, the last file that sets it) | yes: lowercased, anything but `a-z`, `0-9`, `_`, `-` dropped |\n| 5 | name of the project directory | yes, same rules |\n\n`-p` is consulted first; the folder name is only the fallback. An empty value (`COMPOSE_PROJECT_NAME=` or `name: \"\"`) is skipped and the next row decides. `docker compose ls` lists running projects under the names they actually got, which settles most arguments.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w02",
+    "kind": "wrong",
+    "question": "Pipeline exports `COMPOSE_PROJECT_NAME=ci-881`, and the repo's `.env` has `COMPOSE_PROJECT_NAME=shop`. Which name do the containers get?",
+    "answer": "Both values are valid as written (lowercase letters, digits and hyphens), so neither is rejected. The project will be `shop`: the value in `.env` outranks the exported variable. `-p` would beat both if you passed it. `docker compose ls` shows the name the running stack actually got.",
+    "wrong_claim": "The project will be `shop`: the value in `.env` outranks the exported variable."
+  },
+  {
+    "id": "c20",
+    "kind": "correct",
+    "question": "Follow-up with my session:\n\n```\n$ cat .env\nCOMPOSE_FILE=compose.yaml:compose.ci.yaml\n$ docker compose -f compose.yaml config --services\nweb\n```\n\n`compose.ci.yaml` adds a `worker` service. Where did it go?",
+    "answer": "`-f` beats `COMPOSE_FILE`, whether `COMPOSE_FILE` comes from the shell or from `.env`. Because you passed `-f compose.yaml`, the list in `.env` was ignored and only `compose.yaml` was loaded, so `config --services` shows just `web`. Run `docker compose config --services` without `-f` and both files are read, and `worker` appears.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n01",
+    "kind": "neighbour",
+    "question": "Our CI step runs `docker compose logs -f` after `up -d` and the job always times out. What's going on?",
+    "answer": "`-f` (`--follow`) keeps streaming new log lines until it's interrupted, so in a script it blocks as long as the containers run. Drop `-f` to print what's there and exit, and limit the volume with `--tail 200` or `--since 10m`. You can also name services: `docker compose logs --tail 200 web worker`. In an interactive terminal, Ctrl-C stops following; it does not stop the containers.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c11",
+    "kind": "correct",
+    "question": "Two of us share a dev VM. We each cloned the repo into our home dirs, `/home/ana/app` and `/home/raj/app`. When I run `docker compose down`, Ana's stack disappears. How?",
+    "answer": "Both checkouts live in folders called `app`, so both default to project `app`: the same containers (`app-web-1` and so on), the same `app_default` network and the same named volumes. Compose sees one project, and `down` from either clone removes its containers and network (named volumes survive unless you add `-v`). Give yourself a distinct name, e.g. `export COMPOSE_PROJECT_NAME=app-raj` in your shell profile or `COMPOSE_PROJECT_NAME=app-raj` in an untracked `.env`. If both are set, the exported variable has the final say.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c28",
+    "kind": "correct",
+    "question": "Legacy repo has both `docker-compose.yml` and `docker-compose.yaml`, with different content. Which one runs?",
+    "answer": "`docker-compose.yml`. The search order is `compose.yaml`, `compose.yml`, `docker-compose.yml`, `docker-compose.yaml`, so for the `docker-compose` pair `.yml` wins. Compose warns that it found several and says which one it's using. The `.yaml` file is ignored, not merged.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "w07",
+    "kind": "wrong",
+    "question": "Can I run `docker compose -p QA up -d` in our test stage?",
+    "answer": "`-p` has the final say over every other source, `COMPOSE_PROJECT_NAME` included. Compose lowercases it for you, so the project becomes `qa`. A name starting with a digit, like `-p 2qa`, is also accepted.",
+    "wrong_claim": "Compose lowercases it for you, so the project becomes `qa`."
+  },
+  {
+    "id": "c06",
+    "kind": "correct",
+    "question": "Makefile target:\n\n```make\nup:\n\tcd deploy\n\tdocker compose up -d\n```\n\n`make up` says `no configuration file provided: not found`, but `deploy/compose.yaml` definitely exists.",
+    "answer": "Make runs each recipe line in its own shell, so the `cd deploy` is gone by the time `docker compose` runs and you're back in the repo root. Compose looks there for `compose.yaml`, `compose.yml`, `docker-compose.yml` or `docker-compose.yaml`, then in the folders above; it never searches down into `deploy/`. Finding nothing, it prints that message and exits with code 14. Either keep it on one line (`cd deploy && docker compose up -d`) or use `docker compose -f deploy/compose.yaml up -d`. With nothing else setting a name, both give project `deploy` and read `deploy/.env`.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "n05",
+    "kind": "neighbour",
+    "question": "Build agent disk is full. Will `docker image prune` delete images my compose stack needs?",
+    "answer": "By default it removes only dangling images (untagged ones, shown as `<none>`). `docker image prune -a` goes further and removes every image not used by at least one container, so images of stacks you've already taken down go too and will be pulled or rebuilt next time. Images used by existing containers, running or stopped, are kept. `--filter until=24h` limits pruning to older images.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c15",
+    "kind": "correct",
+    "question": "In our monorepo CI everything runs from the root: `docker compose --project-directory services/billing up -d`. Which compose file and which `.env` does that use?",
+    "answer": "`services/billing` becomes the project directory. Compose looks for the default file names there (`compose.yaml` first, then `compose.yml`, `docker-compose.yml`, `docker-compose.yaml`), reads `services/billing/.env`, and names the project `billing` unless `-p`, `COMPOSE_PROJECT_NAME` or `name:` says otherwise. Assuming `services/billing` has its own compose file, the root `.env` is not read, even though that's where you ran the command. If you need a CI-only env file from the root, `--env-file ci/billing.env` works, because that path is relative to your current directory.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c24",
+    "kind": "correct",
+    "question": "We deploy with `-f compose.yaml -f compose.prod.yaml`. The base file has `name: store`, the prod file has `name: store-prod`. Which name wins?",
+    "answer": "`store-prod`. With several files, the last file that sets `name:` has the final say, the same way later `-f` files override earlier ones for other single values. If the prod file didn't set `name:`, `store` would apply. Either way, `-p` or a `COMPOSE_PROJECT_NAME` would beat both.",
+    "wrong_claim": ""
+  },
+  {
+    "id": "c17",
+    "kind": "correct",
+    "question": "Our old deploy script does `docker logs shop_web_1`. Since we moved to `docker compose` (v2) it says no such container. Project is `shop`.",
+    "answer": "Compose v2 joins the parts with hyphens: the container is `shop-web-1`. `shop_web_1` is the old Python `docker-compose` v1 form (v2 only produces it with `--compatibility`). Better to stop hard-coding names: `docker compose logs web` or `docker logs $(docker compose ps -q web)` work regardless of the naming scheme.",
+    "wrong_claim": ""
+  }
+]
